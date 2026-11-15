@@ -66,6 +66,13 @@ em {
   padding: 0.1rem;
 }
 
+/* 中文斜体：取消倾斜，改为着重点 */
+em:lang(zh) {
+  font-style: normal; /* 关键：取消伪斜体 */
+  text-emphasis: filled dot; /* 添加实心着重点 */
+  text-emphasis-position: under right; /* 着重点置于文字下方，横排时靠右 */
+}
+
 /* table */
 table {
   margin: 0.5rem;
