@@ -1,4 +1,5 @@
 .heatmap_container {
+  --heatmap-week-width: 12px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -8,8 +9,6 @@
   font-size: 10px;
   line-height: 12px;
   color: var(--ht-main);
-  // max-width: 80vw;
-  // overflow: auto;
 }
 
 .heatmap_content {
@@ -18,14 +17,21 @@
   align-items: flex-end;
 }
 
-.heatmap_week {
-  display: flex;
-  margin-top: 0.25rem;
-  margin-right: 0.25rem;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-end;
+.heatmap_weekdays {
+  display: grid;
+  flex: none;
+  grid-template-rows: repeat(7, 12px);
+  padding-inline-end: 0.25rem;
   text-align: right;
+  white-space: nowrap;
+
+  :nth-child(2) {
+    grid-row: 4;
+  }
+
+  :nth-child(3) {
+    grid-row: 7;
+  }
 }
 
 .heatmap_main {
@@ -34,13 +40,15 @@
 }
 
 .heatmap_month {
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-auto-columns: var(--heatmap-week-width);
+  grid-template-rows: 12px;
   margin-top: 0.25rem;
-  margin-right: 0.25rem;
-  justify-content: space-around;
-  align-items: flex-end;
-  text-align: right;
+  white-space: nowrap;
+
+  span {
+    grid-row: 1;
+  }
 }
 
 .heatmap {
@@ -95,6 +103,7 @@
 
 .heatmap_week {
   display: flex;
+  flex: 0 0 var(--heatmap-week-width);
   flex-direction: column;
 }
 

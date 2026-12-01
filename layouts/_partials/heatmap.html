@@ -1,14 +1,12 @@
 <div class="heatmap_container">
   <div class="heatmap_content">
-    <div class="heatmap_week">
+    <div class="heatmap_weekdays">
       <span>Mon</span>
-      <span>&nbsp;</span>
       <span>Thu</span>
-      <span>&nbsp;</span>
       <span>Sun</span>
     </div>
     <div class="heatmap_main">
-      <div class="month heatmap_month"></div>
+      <div class="heatmap_month"></div>
       <div id="heatmap" class="heatmap"></div>
     </div>
   </div>
@@ -43,44 +41,21 @@
 {{- end -}}
 var blogInfo = { "pages": {{ $items | jsonify | safeJS }} };
 
-let currentDate = new Date();
-currentDate.setFullYear(currentDate.getFullYear() - 1);
+const heatmapGrid = document.getElementById('heatmap');
+const heatmapContainer = heatmapGrid.closest('.heatmap_container');
+const heatmapWeekdays = heatmapContainer.querySelector('.heatmap_weekdays');
+const heatmapMonths = heatmapContainer.querySelector('.heatmap_month');
+const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+let renderedStart;
 
-let startDate;
-
-let monthDiv = document.querySelector('.month');
-let monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-if (window.innerWidth < 768) {
-    numMonths = 4;
-} else {
-    numMonths = 12;
-}
-
-let startMonthIndex = (currentDate.getMonth() - (numMonths - 1) + 12) % 12;
-for (let i = startMonthIndex; i < startMonthIndex + numMonths; i++) {
-    let monthSpan = document.createElement('span');
-    let monthIndex = i % 12;
-    monthSpan.textContent = monthNames[monthIndex];
-    monthDiv.appendChild(monthSpan);
-}
-
-function getStartDate() {
-    const today = new Date();
-
-    if (window.innerWidth < 768) {
-        numMonths = 4;
-    } else {
-        numMonths = 12;
-    }
-
-    const startDate = new Date(today.getFullYear(), today.getMonth() - numMonths + 1, 1, today.getHours(), today.getMinutes(), today.getSeconds());
-
-    while (startDate.getDay() !== 1) {
-        startDate.setDate(startDate.getDate() + 1);
-    }
-
-    return startDate;
+function getStartDate(today, width) {
+    const weekWidth = parseFloat(getComputedStyle(heatmapContainer).getPropertyValue('--heatmap-week-width'));
+    const gridWidth = width - heatmapWeekdays.getBoundingClientRect().width;
+    const weeks = Math.max(1, Math.floor(gridWidth / weekWidth));
+    const start = new Date(today.getFullYear(), today.getMonth(), today.getDate() - getWeekDay(today) - (weeks - 1) * 7);
+    const earliest = new Date(today.getFullYear(), today.getMonth() - 11, 1);
+    earliest.setDate(earliest.getDate() + (7 - getWeekDay(earliest)) % 7);
+    return start < earliest ? earliest : start;
 }
 
 function getWeekDay(date) {
@@ -152,22 +127,27 @@ function createWeek() {
     return week;
 }
 
-function createHeatmap() {
-    const container = document.getElementById('heatmap');
-    const startDate = getStartDate();
+function createHeatmap(width) {
     const endDate = new Date();
-    const weekDay = getWeekDay(startDate);
+    const startDate = getStartDate(endDate, width);
+    if (renderedStart === startDate.getTime()) return;
+    renderedStart = startDate.getTime();
 
-    let currentWeek = createWeek();
-    container.appendChild(currentWeek);
-
+    heatmapGrid.replaceChildren();
+    heatmapMonths.replaceChildren();
+    const monthLabels = [];
+    let currentWeek;
     let currentDate = startDate;
     let i = 0;
 
     while (currentDate <= endDate) {
-        if (i % 7 === 0 && i !== 0) {
+        if (i % 7 === 0) {
             currentWeek = createWeek();
-            container.appendChild(currentWeek);
+            heatmapGrid.appendChild(currentWeek);
+        }
+
+        if (i === 0 || currentDate.getDate() === 1) {
+            monthLabels.push({ month: currentDate.getMonth(), column: heatmapGrid.children.length });
         }
 
         const dateString = `${currentDate.getFullYear()}-${("0" + (currentDate.getMonth()+1)).slice(-2)}-${("0" + (currentDate.getDate())).slice(-2)}`;
@@ -197,6 +177,18 @@ function createHeatmap() {
         i++;
         currentDate.setDate(currentDate.getDate() + 1);
     }
+
+    // Leave two columns for each label. Prefer the newer month if labels overlap.
+    let nextColumn = heatmapGrid.children.length + 1;
+    for (const { month, column } of monthLabels.reverse()) {
+        const labelColumn = Math.min(column, Math.max(1, heatmapGrid.children.length - 1));
+        if (labelColumn > nextColumn - 2 && heatmapMonths.childElementCount) continue;
+        const label = document.createElement('span');
+        label.style.gridColumn = labelColumn;
+        label.textContent = monthNames[month];
+        heatmapMonths.prepend(label);
+        nextColumn = labelColumn;
+    }
 }
 
 function formatDate(date) {
@@ -204,6 +196,7 @@ function formatDate(date) {
     return date.toLocaleDateString('zh-CN', options);
 }
 
-createHeatmap();
+const heatmapObserver = new ResizeObserver(([entry]) => createHeatmap(entry.contentRect.width));
+heatmapObserver.observe(heatmapContainer.parentElement);
 
 </script>
