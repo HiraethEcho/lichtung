@@ -11,18 +11,28 @@
   {{- end -}}
 </p>
 <p class="post-meta">
+  {{- $dateFormat := default "2006/01/02" .Site.Params.DateFormat -}}
   {{- with .Date -}}
     {{- $dateMachine := .Format "2006-01-02T15:04:05-07:00" -}}
-    <time datetime="{{- $dateMachine -}}"
-      >{{- .Format (default "2006/01/02" $.Site.Params.DateFormat) -}}</time
-    >
+    <time datetime="{{- $dateMachine -}}">{{- .Format $dateFormat -}}</time>
   {{ end }}
-  {{- if .Content -}}
+  {{ if .Content -}}
     <span
       >{{ i18n "word_count" .WordCount }}
       {{ i18n "reading_time" .ReadingTime }}</span
     >
-  {{- end -}}
+  {{- end }}
+  {{ with .Params.created }}
+    {{- $created := time.AsTime . -}}
+    <time datetime="{{ $created.Format "2006-01-02T15:04:05-07:00" }}"
+      >{{ i18n "created_on" (dict "Date" ($created.Format $dateFormat)) }}</time
+    >
+  {{ end }}
+  {{ with .Lastmod }}
+    <time datetime="{{ .Format "2006-01-02T15:04:05-07:00" }}"
+      >{{ i18n "updated_on" (dict "Date" (.Format $dateFormat)) }}</time
+    >
+  {{ end -}}
   {{- with .Params.status }}
     <mark class="tag">{{- . -}}</mark>
   {{ end -}}

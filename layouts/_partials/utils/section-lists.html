@@ -16,8 +16,8 @@
     {{- end -}}
   </ul>
 {{- else if eq .liststyle "date" -}}
-  {{- $dated := where $pages "PublishDate.Year" "ne" 1 -}}
-  {{- range $dated.GroupByPublishDate "2006" -}}
+  {{- $dated := where $pages "Date.Year" "ne" 1 -}}
+  {{- range $dated.GroupByDate "2006" -}}
     {{- $year := .Key -}}
     <h2 class="archive-year-header" id="{{- $year -}}">
       {{- $year -}}

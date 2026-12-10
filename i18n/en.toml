@@ -11,6 +11,13 @@ other = "{{ .Count }} words"
 [reading_time]
 other = "{{ .Count }} min read"
 
+# post-meta.html: Creation date
+[created_on]
+other = "Created on {{ .Date }}"
+
+[updated_on]
+other = "Updated on {{ .Date }}"
+
 # filter.html: Clear filter button
 [clear_filter]
 other = "Clear filters"

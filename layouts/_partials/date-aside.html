@@ -3,7 +3,7 @@
   <details class="sideblock" open id="TableOfContents">
     <summary class="side-entry">{{ i18n "dates" }}</summary>
     <ul>
-      {{- range .pages.GroupByPublishDate "2006" -}}
+      {{- range .pages.GroupByDate "2006" -}}
         {{- if ne .Key "0001" -}}
           {{- $year := replace .Key "0001" "" -}}
           <li>

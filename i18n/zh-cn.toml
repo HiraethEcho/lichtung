@@ -9,6 +9,11 @@ other = "{{ .Count }} 字"
 
 [reading_time]
 other = "{{ .Count }} 分钟"
+[created_on]
+other = "创建于 {{ .Date }}"
+
+[updated_on]
+other = "更新于 {{ .Date }}"
 
 [filter_results]
 other = "筛选结果"

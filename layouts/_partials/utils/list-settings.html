@@ -1,5 +1,5 @@
 {{- $page := .page -}}
-{{- $pages := .pages -}}
+{{- $pages := .pages.ByDate.Reverse -}}
 {{- $limit := default true .limit -}}
 {{- if $limit -}}
   {{- with default $page.Site.Params.ListLimit $page.Params.ListLimit -}}
@@ -10,8 +10,8 @@
 {{- $itemstyle := default .defaultitem (default $page.Site.Params.ItemStyle $page.Params.ItemStyle) -}}
 {{- $visiblepages := $pages -}}
 {{- if eq $liststyle "date" -}}
-  {{- /* Match the date list's exclusion of posts without a publish date. */ -}}
-  {{- $visiblepages = where $pages "PublishDate.Year" "ne" 1 -}}
+  {{- /* Match the date list's exclusion of posts without a date. */ -}}
+  {{- $visiblepages = where $pages "Date.Year" "ne" 1 -}}
 {{- end -}}
 {{- $show := default true (default $page.Site.Params.ShowList $page.Params.ShowList) -}}
 {{- $show = and $show (gt (len $visiblepages) 0) -}}

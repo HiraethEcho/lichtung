@@ -29,7 +29,7 @@
           {{ end -}}
           <ul>
             {{- $limit := default 3 site.Params.PostPerTermLimit -}}
-            {{- range .Pages | first $limit -}}
+            {{- range .Pages.ByDate.Reverse | first $limit -}}
               <li>
                 <a
                   class="pagelink"
