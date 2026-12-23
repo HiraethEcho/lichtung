@@ -7,6 +7,7 @@
     {{- partial "head.html" . -}}
   </head>
   <body>
+    {{- partial "extend/body-start.html" . -}}
     <header class="site-header">
       {{- partial "header.html" . -}}
     </header>
@@ -24,5 +25,6 @@
     <footer class="site-footer">
       {{- partial "footer.html" . -}}
     </footer>
+    {{- partial "extend/body-end.html" . -}}
   </body>
 </html>

@@ -1,7 +1,11 @@
 {{- $page := .page -}}
+{{- $attrs := "" -}}
+{{- with .anchor -}}
+  {{- $attrs = printf "id=%q data-archive-day" . -}}
+{{- end -}}
 {{- $itemstyle := .itemstyle -}}
 {{- if eq $itemstyle "simple" -}}
-  <li>
+  <li {{ $attrs | safeHTMLAttr }}>
     <a
       class="pagelink"
       aria-label="post link to {{ $page.Title | plainify -}}"
@@ -19,7 +23,7 @@
     {{- end -}}
   </li>
 {{- else -}}
-  <section class="post-section">
+  <section class="post-section" {{ $attrs | safeHTMLAttr }}>
     <h3 class="entry-title">
       <a
         class="pagelink"

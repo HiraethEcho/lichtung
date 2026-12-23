@@ -91,10 +91,9 @@ ListLimit = ''                 # 每页列表上限（空=不限，数字如 10�
 ShowAllPagesInHome = false # false=仅显示 mainSections 中的文章
 # --- 归档页（archive 布局）选项 ---
 ShowAllPagesInArchive = true # true=包含所有文章
+ShowHeatMap = true # 仅在归档页展示最近一年的发文热力图
 # --- 分类页选项 ---
 PostPerTermLimit = 5 # 分类页每个 term 展示的文章数上限
-# --- 关于页选项 ---
-ShowHeatMap = true # about 页面是否展示 GitHub 风格热力图（一年内发文）
 # --- 索引页选项 ---
 ShowFilter = true # 显示根据每个taxonomy选择term做筛选
 ShowTaxonomyTermCount = true # 分类名称旁显示该分类下的term数

@@ -44,11 +44,11 @@
               {{- partial "utils/countwords.html" (dict "pages" .Pages "page" $page) -}}
             </p>
           {{- end -}}
-          {{- partial "utils/post-list.html" (dict "pages" .Pages "itemstyle" $itemstyle) -}}
+          {{- partial "utils/post-list.html" (dict "pages" .Pages "itemstyle" $itemstyle "dayAnchors" $.dayAnchors) -}}
         </div>
       </section>
     {{- end -}}
   {{- end -}}
 {{- else -}}
-  {{- partial "utils/post-list.html" (dict "pages" $pages "itemstyle" $itemstyle) -}}
+  {{- partial "utils/post-list.html" (dict "pages" $pages "itemstyle" $itemstyle "dayAnchors" $.dayAnchors) -}}
 {{- end -}}

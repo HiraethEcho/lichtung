@@ -1,19 +1,33 @@
-{{- $opts := dict
-  "minify" (not hugo.IsDevelopment)
-  "sourceMap" (cond hugo.IsDevelopment "external" "")
-  "targetPath" "js/main.js"
--}}
-{{- with resources.Get "js/main.js" | js.Build $opts -}}
-  {{- if hugo.IsDevelopment -}}
-    <script defer src="{{- .RelPermalink -}}"></script>
-  {{- else -}}
-    {{- with . | fingerprint -}}
-      <script
-        defer
-        src="{{- .RelPermalink -}}"
-        integrity="{{- .Data.Integrity -}}"
-        crossorigin="anonymous"
-      ></script>
+{{- $scripts := slice (resources.Get "js/main.js") -}}
+{{- $imports := slice -}}
+{{- range resources.Match "js/custom/*.js" -}}
+  {{- $imports = $imports | append (printf "import %q;" (printf "./custom/%s" (path.Base .Name))) -}}
+{{- end -}}
+{{- with resources.Get "js/custom.js" -}}
+  {{- $imports = $imports | append "import './custom.js';" -}}
+{{- end -}}
+{{- with $imports -}}
+  {{- $entry := resources.FromString "js/custom-entry.js" (delimit . "\n") -}}
+  {{- $scripts = $scripts | append $entry -}}
+{{- end -}}
+{{- range $i, $script := $scripts -}}
+  {{- $opts := dict
+    "minify" (not hugo.IsDevelopment)
+    "sourceMap" (cond hugo.IsDevelopment "external" "")
+    "targetPath" (cond (eq $i 0) "js/main.js" "js/custom.js")
+  -}}
+  {{- with $script | js.Build $opts -}}
+    {{- if hugo.IsDevelopment -}}
+      <script defer src="{{- .RelPermalink -}}"></script>
+    {{- else -}}
+      {{- with . | fingerprint -}}
+        <script
+          defer
+          src="{{- .RelPermalink -}}"
+          integrity="{{- .Data.Integrity -}}"
+          crossorigin="anonymous"
+        ></script>
+      {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

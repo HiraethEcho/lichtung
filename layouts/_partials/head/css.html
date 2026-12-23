@@ -17,5 +17,8 @@
 {{- with resources.Match "css/custom/*.scss" -}}
   {{- $styles = $styles | append (resources.Concat "assets/css/customs.css" . | resources.Minify) -}}
 {{- end -}}
+{{- with resources.Get "css/custom.css" -}}
+  {{- $styles = $styles | append . -}}
+{{- end -}}
 {{- $stylesheet := $styles | resources.Concat "assets/css/stylesheet.css" | resources.Minify | fingerprint }}
 <link rel="stylesheet" href="{{- $stylesheet.RelPermalink -}}" />

@@ -63,8 +63,14 @@ function getWeekDay(date) {
     return day === 0 ? 6 : day - 1;
 }
 
-function createDay(date, title, count, post) {
-    const day = document.createElement("div");
+function createDay(date, title, count, post, dateString) {
+    const target = dateString && document.getElementById(dateString);
+    const linked = target?.hasAttribute("data-archive-day");
+    const day = document.createElement(linked ? "a" : "div");
+    if (linked) {
+        day.href = "#" + dateString;
+        day.setAttribute("aria-label", date + "，" + post + " 篇文章");
+    }
 
     day.className = "heatmap_day";
 
@@ -166,7 +172,7 @@ function createHeatmap(width) {
             });
 
             const formattedDate = formatDate(currentDate);
-            const day = createDay(formattedDate, title, count, post);
+            const day = createDay(formattedDate, title, count, post, dateString);
             currentWeek.appendChild(day);
         } else {
             const formattedDate = formatDate(currentDate);
@@ -197,6 +203,8 @@ function formatDate(date) {
 }
 
 const heatmapObserver = new ResizeObserver(([entry]) => createHeatmap(entry.contentRect.width));
-heatmapObserver.observe(heatmapContainer.parentElement);
+document.addEventListener("DOMContentLoaded", () => {
+    heatmapObserver.observe(heatmapContainer.parentElement);
+}, { once: true });
 
 </script>

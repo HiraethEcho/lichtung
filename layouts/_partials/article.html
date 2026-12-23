@@ -1,4 +1,4 @@
-{{- $page := .page -}}
+{{- $page := . -}}
 {{- $showrelpost := default true (default $page.Site.Params.ShowRelPost $page.Params.ShowRelPost) -}}
 {{- $showtoc := default true (default $page.Site.Params.ShowToc $page.Params.ShowToc) -}}
 {{- $links := partial "utils/link-settings.html" $page -}}
@@ -10,9 +10,6 @@
     {{- partial "post-meta.html" $page -}}
     {{- if $show -}}
       <label for="aside-checkbox" id="aside-btn">⇄</label>
-    {{- end -}}
-    {{- if .showHeatMap -}}
-      {{- partial "heatmap.html" $page -}}
     {{- end -}}
   </header>
   <article>{{- $page.Content -}}</article>

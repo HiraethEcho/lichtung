@@ -21,11 +21,14 @@
       {{- if and $show (eq $liststyle "date") -}}
         <label for="aside-checkbox" id="aside-btn">⇄</label>
       {{- end -}}
+      {{- if site.Params.ShowHeatMap -}}
+        {{- partial "heatmap.html" . -}}
+      {{- end -}}
     </header>
     <article>
       {{- .Content -}}
       {{- if $show -}}
-        {{- partial "utils/section-lists.html" (dict "pages" $pages "liststyle" $liststyle "itemstyle" $itemstyle "page" .) -}}
+        {{- partial "utils/section-lists.html" (dict "pages" $pages "liststyle" $liststyle "itemstyle" $itemstyle "dayAnchors" true "page" .) -}}
       {{- end -}}
     </article>
   </main>
