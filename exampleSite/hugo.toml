@@ -1,4 +1,5 @@
-baseURL = 'https://example.org/'
+# GitHub Pages project URL. The workflow uses the URL reported by Pages.
+baseURL = 'https://hiraethecho.github.io/lichtung/'
 title = 'Lichtung'
 theme = 'lichtung'
 # Demo only: look two levels up for the lichtung theme directory.
@@ -6,6 +7,21 @@ themesDir = '../..'
 # Use posts for the home and archive lists, not standalone utility pages.
 mainSections = ['posts']
 hasCJKLanguage = true
+
+[taxonomies]
+tag = 'tags'
+category = 'categories'
+series = 'series'
+
+# Match the Markdown showcase: ~~deletion~~, ++insertion++, ==mark==, H~2~O, x^2^.
+[markup.goldmark.extensions]
+strikethrough = false
+[markup.goldmark.extensions.extras]
+delete.enable = true
+insert.enable = true
+mark.enable = true
+subscript.enable = true
+superscript.enable = true
 
 # Pass math through Markdown unchanged so Lichtung can render it with KaTeX.
 [markup.goldmark.extensions.passthrough]
@@ -57,6 +73,7 @@ ShowBackLink = true
 
 # Let readers browse by folder or taxonomy without a second navigation menu.
 ShowFileTree = true
+ShowPostsinFileTree = true
 ShowTaxonomyTree = true
 ShowSiteNav = false
 ShowSiteLink = false
@@ -65,6 +82,15 @@ ShowSiteLink = false
 ShowSiteSearch = true
 SearchPlaceHolder = 'Try “desire paths”'
 SearchLimit = 5
+
+# The About page enables this link list locally.
+[[params.links]]
+name = 'GitHub'
+url = 'https://github.com/hiraethecho/lichtung'
+
+[[params.links]]
+name = 'MEMEX'
+url = 'https://memex.keinmal.top/'
 
 # Header links are sorted by weight, lowest first.
 [[menus.main]]
@@ -91,3 +117,8 @@ weight = 20
 name = 'Archive'
 pageRef = '/archive'
 weight = 30
+
+[[menus.main]]
+name = '中文指南'
+pageRef = '/about'
+weight = 40

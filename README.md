@@ -15,7 +15,9 @@ paths through Hugo and preserves query strings and fragments.
 
 ## Try the example site
 
-From the root of the `lichtung` theme, run:
+Visit the [live example site](https://hiraethecho.github.io/lichtung/).
+GitHub Actions publishes `exampleSite/` on pushes to `main`.
+To preview it locally, run this from the theme root:
 
 ```sh
 hugo server --source exampleSite

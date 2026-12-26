@@ -1,0 +1,70 @@
+name: Deploy Lichtung example site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+
+      - name: Install Hugo
+        env:
+          HUGO_VERSION: "0.172.4"
+          HUGO_SHA256: e7a5c3373338eea0dad89f13a612ea2885cf60b25d72f33ce772f4a6f9a82a14
+        run: |
+          archive="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          curl -fsSL --retry 3 --retry-all-errors "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/$archive" -o "$RUNNER_TEMP/$archive"
+          echo "$HUGO_SHA256  $RUNNER_TEMP/$archive" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" hugo
+
+      - name: Build example site
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          "$RUNNER_TEMP/hugo" --source exampleSite --minify --panicOnWarning \
+            --printPathWarnings --baseURL "${PAGES_URL%/}/"
+          test -s exampleSite/public/index.html
+          test -s exampleSite/public/_search/meta.json
+          test -s exampleSite/public/_search/client.js
+          test -s exampleSite/public/crosslinks.json
+          test -s exampleSite/public/filter-index.json
+
+      - name: Upload example site
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+        with:
+          path: exampleSite/public
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
