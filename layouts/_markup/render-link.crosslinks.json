@@ -1,13 +1,13 @@
 {{- $u := urls.Parse .Destination -}}
-{{- if $u.IsAbs }}
-{{- else -}}
-  {{- with .PageInner.GetPage .Destination }}
+{{- if and (not $u.IsAbs) (not $u.Host) $u.Path -}}
+  {{- with .PageInner.GetPage $u.Path }}
     {{- $el := dict
       "sourceLink" $.Page.RelPermalink
       "targetLink" .RelPermalink
       "targetTitle" .Title
       "sourceTitle" $.Page.Title
     }}
-    {{- site.Home.Store.Add "crosslinks" (slice $el) }}
+    {{- $.Page.Store.SetInMap "outgoing" .RelPermalink $el }}
   {{- end }}
 {{- end }}
+{{- .Text -}}

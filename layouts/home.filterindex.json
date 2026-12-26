@@ -1,5 +1,6 @@
 {{- $idx := slice -}}
 {{- range site.RegularPages -}}
+  {{- if .Params.password }}{{ continue }}{{ end -}}
   {{- $page := . -}}
   {{- $taxdata := dict -}}
   {{- range $name, $terms := site.Taxonomies -}}
@@ -12,7 +13,7 @@
   {{- $idx = $idx | append (dict
     "title"      $page.Title
     "date"       $page.Date
-    "summary"    $page.Params.summary
+    "summary"    $page.RawSummary
     "permalink"  $page.RelPermalink
     "taxonomies" $taxdata)
   -}}

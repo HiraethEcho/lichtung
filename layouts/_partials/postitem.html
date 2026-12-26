@@ -18,7 +18,7 @@
         >{{ .Format (default "2006/01/02" $.Site.Params.DateFormat) -}}</small
       >
     {{ end }}
-    {{- with $page.Params.summary -}}
+    {{- with $page.RawSummary -}}
       <p class="post-summary">{{- . -}}</p>
     {{- end -}}
   </li>
@@ -32,10 +32,10 @@
       >
         {{- $page.Title | markdownify -}}</a
       >
-      {{- if $page.Params.weight -}}
+      {{- if $page.Weight -}}
         {{- partial "utils/icon.html" (dict "name" "star" "attributes" `class="icon"`) -}}
       {{- end -}}
     </h3>
-    {{- partial "post-meta" $page -}}
+    {{- partialCached "post-meta.html" $page $page.RelPermalink -}}
   </section>
 {{- end -}}

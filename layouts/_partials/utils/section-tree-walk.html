@@ -4,12 +4,12 @@
     <a class="sectionlink" href="{{- $page.RelPermalink -}}"
       >{{- $page.Title -}}</a
     >
-    {{- with $page.Params.Summary }}
+    {{- with $page.RawSummary }}
       <span class="section-summary">{{ . }}</span>
     {{- end -}}
     {{- if $page.Sections -}}
       {{- range $page.Sections -}}
-        {{- partial "utils/section-tree-walk.html" (dict "page" .) -}}
+        {{- partial "./section-tree-walk.html" (dict "page" .) -}}
       {{- end -}}
     {{- end -}}
   </li>

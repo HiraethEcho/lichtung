@@ -15,7 +15,7 @@
       {{- if (default true .Site.Params.ShowSectionCountWords) -}}
         {{- partial "utils/countwords.html" (dict "pages" $pages "page" .) -}}
       {{- end -}}
-      {{- with .Params.Summary -}}
+      {{- with .RawSummary -}}
         <p>{{- . -}}</p>
       {{ end -}}
       {{- if and $show (eq $liststyle "date") -}}

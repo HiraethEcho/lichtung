@@ -9,7 +9,7 @@
     <span id="top" aria-hidden="true"></span>
     <header class="page-header">
       {{- partial "breadcrumbs.html" . -}}
-      {{- with .Params.Summary -}}
+      {{- with .RawSummary -}}
         <p>{{- . -}}</p>
       {{ end -}}
       {{- if and $show (eq $liststyle "date") -}}

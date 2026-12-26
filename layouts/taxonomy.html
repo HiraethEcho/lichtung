@@ -5,7 +5,7 @@
     <span id="top" aria-hidden="true"></span>
     <header class="page-header">
       {{- partial "breadcrumbs.html" . -}}
-      {{- with .Params.Summary -}}
+      {{- with .RawSummary -}}
         <p>{{- . -}}</p>
       {{ end -}}
       {{- if $show -}}
@@ -24,7 +24,7 @@
               >{{- .Page.Title -}}</a
             >
           </h2>
-          {{- with .Page.Params.summary -}}
+          {{- with .Page.RawSummary -}}
             <p>{{- . -}}</p>
           {{ end -}}
           <ul>
@@ -41,7 +41,7 @@
                 {{- with .Date }}
                   {{ .Format (default "2006/01/02" $.Site.Params.DateFormat) -}}
                 {{ end }}
-                {{- with .Params.summary -}}
+                {{- with .RawSummary -}}
                   <p>{{- . -}}</p>
                 {{- end -}}
               </li>

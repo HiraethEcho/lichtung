@@ -1,13 +1,5 @@
-{{- $icon := index hugo.Data.icons .name -}}
-
-{{- if not $icon -}}
-  {{- $icon = index hugo.Data.icons "link" -}}
+{{- $icon := index hugo.Data.icons .name | default hugo.Data.icons.link -}}
+{{- if not .attributes -}}
+  {{- return ($icon | safeHTML) -}}
 {{- end -}}
-
-{{- $icon = $icon | safeHTML -}}
-
-{{- if .attributes -}}
-  {{- $icon = replaceRE "<svg" (printf "<svg %s" .attributes) $icon -}}
-{{- end -}}
-
-{{- return ($icon | safeHTML) -}}
+{{- return (replaceRE "<svg" (printf "<svg %s" .attributes) $icon | safeHTML) -}}

@@ -7,7 +7,7 @@
   <span id="top" aria-hidden="true"></span>
   <header class="page-header">
     {{- partial "breadcrumbs.html" $page -}}
-    {{- partial "post-meta.html" $page -}}
+    {{- partialCached "post-meta.html" $page $page.RelPermalink -}}
     {{- if $show -}}
       <label for="aside-checkbox" id="aside-btn">⇄</label>
     {{- end -}}

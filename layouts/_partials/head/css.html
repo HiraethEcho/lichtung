@@ -1,13 +1,13 @@
 {{- $CSS := slice
-  (resources.Get "css/theme.scss")
-  (resources.Get "css/base.scss")
-  (resources.Get "css/layout.scss")
-  (resources.Get "css/components.scss")
-  (resources.Get "css/blockquote.scss")
-  (resources.Get "css/comments.scss")
-  (resources.Get "css/search.scss")
-  (resources.Get "css/heatmap.scss")
-  (resources.Get "css/responsive.scss")
+  (resources.Get "css/theme.css")
+  (resources.Get "css/base.css")
+  (resources.Get "css/layout.css")
+  (resources.Get "css/components.css")
+  (resources.Get "css/blockquote.css")
+  (resources.Get "css/comments.css")
+  (resources.Get "css/search.css")
+  (resources.Get "css/heatmap.css")
+  (resources.Get "css/responsive.css")
 -}}
 {{- $default := $CSS | resources.Concat "assets/default.css" | resources.Minify -}}
 {{- $styles := slice $default -}}

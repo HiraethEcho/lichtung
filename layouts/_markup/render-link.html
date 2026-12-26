@@ -1,33 +1,26 @@
-{{- $u := urls.Parse .Destination -}}
-{{- if $u.IsAbs }}
-  <a
-    href="{{- .Destination | safeURL -}}"
-    {{- with .Title -}}title="{{- . -}}"{{- end }}
-    class="outlink"
-    target="_blank"
-    rel="noopener"
-    >{{- .Text | safeHTML -}}
-    {{- partial "utils/icon.html" (dict "name" "link" "attributes" `class="outlink-icon"`) -}}
-  </a>
-{{- else -}}
-  {{- $dest := .Destination | safeURL -}}
-  {{- if hasPrefix $dest "#" -}}
-    <a
-      class="inpage"
-      href="{{- $dest -}}"
-      {{- with .Title -}}title="{{- . -}}"{{- end -}}
-      >{{- .Text | safeHTML -}}</a
-    >
-  {{- else -}}
-    {{- if hasPrefix $dest "/" -}}
-      {{- $base := strings.TrimSuffix "/" .Page.Site.BaseURL -}}
-      {{- $dest = printf "%s%s" $base $dest -}}
-    {{- end -}}
-    <a
-      class="pagelink"
-      href="{{- $dest -}}"
-      {{- with .Title -}}title="{{- . -}}"{{- end -}}
-      >{{- .Text | safeHTML -}}</a
-    >
+{{- $dest := .Destination -}}
+{{- $u := urls.Parse $dest -}}
+{{- $class := "pagelink" -}}
+{{- if or $u.IsAbs $u.Host -}}
+  {{- $class = "outlink" -}}
+{{- else if hasPrefix $dest "#" -}}
+  {{- $class = "inpage" -}}
+{{- else if $u.Path -}}
+  {{- $target := .PageInner.GetPage $u.Path -}}
+  {{- if $target -}}
+    {{- /* Resolve branch slugs and retain the original query and fragment. */ -}}
+    {{- $dest = printf "%s%s" $target.RelPermalink (replaceRE "^[^?#]*" "" $dest) -}}
+  {{- else if hasPrefix $dest "/" -}}
+    {{- $dest = printf "%s%s" (strings.TrimSuffix "/" $.Page.Site.BaseURL) $dest -}}
   {{- end -}}
 {{- end -}}
+<a
+  class="{{ $class }}"
+  href="{{ $dest }}"
+  {{ with .Title }}title="{{ . }}"{{ end }}
+  {{ if eq $class "outlink" }}target="_blank" rel="noopener"{{ end }}
+  >{{- .Text -}}
+  {{- if eq $class "outlink" -}}
+    {{- partial "utils/icon.html" (dict "name" "link" "attributes" `class="outlink-icon"`) -}}
+  {{- end -}}</a
+>{{- /* Do not add a space before adjacent text or punctuation. */ -}}

@@ -1,4 +1,17 @@
+{{- $links := slice -}}
 {{- range site.Pages }}
+  {{- /* Include authored section and term pages. WordCount triggers the render hook. */ -}}
+  {{- if not .File }}{{ continue }}{{ end -}}
   {{- $noop := .WordCount }}
+  {{- with .Store.GetSortedMapValues "outgoing" }}
+    {{- $links = $links | append . }}
+  {{- end }}
 {{- end }}
-{{- jsonify (dict "indent" "  ") (.Store.Get "crosslinks") }}
+{{- /* Build both adjacency lists once, instead of scanning all edges per page. */ -}}
+{{- $edges := newScratch -}}
+{{- range $links -}}
+  {{- $edges.Add (print "out:" .sourceLink) (slice .) -}}
+  {{- $edges.Add (print "in:" .targetLink) (slice .) -}}
+{{- end -}}
+{{- .Store.Set "linkIndex" $edges -}}
+{{- jsonify (dict "indent" "  ") $links }}

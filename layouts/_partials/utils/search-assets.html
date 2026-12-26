@@ -1,7 +1,6 @@
-{{- $mysearch := resources.Get "js/mysearch.js" | js.Build (dict "params" (dict "fuseOpts" site.Params.fuseOpts "indexURL" ("index.json" | relURL))) | resources.Minify -}}
-{{- $fusejs := resources.Get "js/fuse.min.js" -}}
-{{- $markjs := resources.Get "js/mark.min.js" -}}
-{{- $search := (slice $fusejs $markjs $mysearch) | resources.Concat "assets/js/search.js" | fingerprint -}}
+{{- $opts := dict "clientURL" site.SearchClient.RelPermalink "limit" (site.Params.SearchLimit | default 5) -}}
+{{- $ui := resources.Get "js/mysearch.js" | js.Build (dict "params" $opts) | resources.Minify -}}
+{{- $search := slice (resources.Get "js/mark.min.js") $ui | resources.Concat "assets/js/search.js" | fingerprint -}}
 <script
   defer
   crossorigin="anonymous"

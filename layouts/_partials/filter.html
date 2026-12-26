@@ -9,7 +9,7 @@
           <sup>{{- len $terms -}}</sup>
         {{- end -}}
       </bold>
-      {{- with .Page.Params.Summary -}}{{- . -}}{{- end -}}
+      {{- with .Page.RawSummary -}}{{- . -}}{{- end -}}
     </p>
     <ul class="ft-group" data-tax="{{ $name }}" data-label="{{ .Page.Title }}">
       {{- range $terms -}}

@@ -5,6 +5,7 @@
 # All options are documented with explanations below.
 # =============================================================================
 
+# Hugo >= 0.172.4。原生搜索构建及预览命令见 README.md。
 # ---- Site Basics -----------------------------------------------------------
 
 baseURL = 'https://example.com/'
@@ -15,9 +16,13 @@ enableGitInfo = true             # 在页面显示 Git 最后修改信息
 mainSections = ['posts']
 # defaultContentLanguage = 'zh-cn'
 
+[search]
+enable = true
+fragments = true
+
 # ---- Custom Output Formats -------------------------------------------------
 [outputs]
-home = ["HTML", "RSS", "JSON", "CROSSLINKS", "FILTERINDEX"]
+home = ["HTML", "RSS", "CROSSLINKS", "FILTERINDEX"]
 
 [outputFormats.filterindex]
 mediaType = "application/json"
@@ -65,7 +70,7 @@ ShowFileTree = true     # 文件树（按 content 目录结构显示）
 ShowSiteNav = true      # 侧边栏导航菜单（menus.side）
 ShowSiteInfo = true     # 站点信息面板（描述、字数统计、运行天数）
 ShowSiteLink = true     # 外部链接列表
-ShowSiteSearch = true          # 搜索框（基于 Fuse.js 的客户端搜索）
+ShowSiteSearch = true          # 搜索框（Hugo 原生搜索）
 # search 的具体选项
 SearchPlaceHolder = 'Search ↵'
 # info的具体选项
@@ -99,14 +104,11 @@ ShowFilter = true # 显示根据每个taxonomy选择term做筛选
 ShowTaxonomyTermCount = true # 分类名称旁显示该分类下的term数
 
 # --- 搜索选项 ---
-fuseOpts = { limit = 5, threshold = 0.1 }
-# Fuse.js 搜索配置
-# limit: 最大结果数
-# threshold: 匹配容错度（0=精确, 1=全部）
+# 原生搜索默认包含受密码提示保护的页面
+SearchLimit = 5 # 最大结果数
 
 # --- 文章页面选项 ---
 # 以下皆可以在页面单独覆盖
-SearchContent = true   # 是否将正文内容加入搜索索引
 ShowToc = true         # 显示文章目录（Table of Contents）
 ShowRelPost = true     # 显示相关文章（侧边栏）
 HugoRelPost = true     # 使用 Hugo 内置 Related Content（更智能），否则显示每个taxonomy下有相同term的文章
@@ -276,11 +278,11 @@ title = true # 支持在行内元素添加属性
 
 [markup.goldmark.renderHooks]
 [markup.goldmark.renderHooks.image]
-useEmbedded = 'auto' # 使用主题的 render-image 模板
+useEmbedded = 'fallback' # 优先使用主题的 render-image 模板
 [markup.goldmark.renderHooks.link]
-useEmbedded = 'auto' # 使用主题的 render-link 模板
+useEmbedded = 'fallback' # 优先使用主题的 render-link 模板
 
 [markup.goldmark.renderer]
 hardWraps = false # 是否将换行视为 <br>
-unsafe = true     # 允许 HTML 标签（主题需要）
+unsafe = true     # 只适用于作者可信的站点
 xhtml = false

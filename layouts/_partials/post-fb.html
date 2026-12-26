@@ -1,10 +1,15 @@
 {{- $settings := partial "utils/link-settings.html" . -}}
 {{- if or $settings.forward $settings.back -}}
-  {{- $links := site.Home.Store.Get "crosslinks" | uniq }}
-  {{- $forwardlinks := (where $links "sourceLink" .RelPermalink) }}
-  {{- $backlinks := (where $links "targetLink" .RelPermalink) }}
-  {{- if not $settings.forward -}}{{- $forwardlinks = slice -}}{{- end -}}
-  {{- if not $settings.back -}}{{- $backlinks = slice -}}{{- end -}}
+  {{- $forwardlinks := slice -}}
+  {{- $backlinks := slice -}}
+  {{- with site.Home.Store.Get "linkIndex" -}}
+    {{- if $settings.forward -}}
+      {{- $forwardlinks = .Get (print "out:" $.RelPermalink) -}}
+    {{- end -}}
+    {{- if $settings.back -}}
+      {{- $backlinks = .Get (print "in:" $.RelPermalink) -}}
+    {{- end -}}
+  {{- end -}}
   {{- if or $backlinks $forwardlinks -}}
     <div class="sideblock">
       {{- with $forwardlinks -}}

@@ -1,5 +1,5 @@
 {{- printf "<h%d id=\"%s\">" .Level (.Anchor | htmlEscape) | safeHTML -}}
-<a class="anchor inpage" href="#{{- .Anchor | safeURL -}}"
+<a class="anchor inpage" href="#{{- .Anchor -}}"
   >{{- strings.Repeat .Level "#" -}}</a
 >
 {{- .Text | safeHTML -}}

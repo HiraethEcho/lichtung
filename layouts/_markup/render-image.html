@@ -1,17 +1,28 @@
 <figure>
-  <a
-    href="{{ .Destination | safeURL }}"
-    class="img-link"
-    data-sub-html="{{ .PlainText | safeHTML }}"
-    target="_blank"
-  >
+  {{- /* Display inline images only in img context, never as navigation targets. */ -}}
+  {{- if findRE `(?i)^data:image/(png|gif|jpeg|webp|avif|svg\+xml)[;,]` .Destination }}
     <img
       src="{{ .Destination | safeURL }}"
-      alt="{{ .PlainText | safeHTML }}"
-      {{- with .Title }}title="{{ . }}"{{ end -}}
+      alt="{{ .PlainText }}"
+      {{ with .Title }}title="{{ . }}"{{ end }}
       loading="lazy"
     />
-  </a>
+  {{- else }}
+    <a
+      href="{{ .Destination }}"
+      class="img-link"
+      data-sub-html="{{ .PlainText }}"
+      target="_blank"
+      rel="noopener"
+    >
+      <img
+        src="{{ .Destination }}"
+        alt="{{ .PlainText }}"
+        {{ with .Title }}title="{{ . }}"{{ end }}
+        loading="lazy"
+      />
+    </a>
+  {{- end }}
   {{- with .PlainText -}}
     <figcaption>{{- . -}}</figcaption>
   {{- end -}}

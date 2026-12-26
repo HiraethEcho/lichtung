@@ -18,7 +18,7 @@
           {{- partial "utils/countwords.html" (dict "pages" .RegularPagesRecursive "page" .) -}}
         </p>
       {{- end -}}
-      {{- with .Params.summary -}}
+      {{- with .RawSummary -}}
         <p>{{- . -}}</p>
       {{ end -}}
       {{- if and $show (eq $liststyle "date") -}}

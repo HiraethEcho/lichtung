@@ -27,7 +27,7 @@
     </h2>
     {{- if $wordsPerYear -}}
       <p>
-        {{- partial "utils/countwords.html" (dict "pages" .Pages "page" $page) -}}
+        {{- partial "./countwords.html" (dict "pages" .Pages "page" $page) -}}
       </p>
     {{- end -}}
     {{- range .GroupByDate "01" -}}
@@ -41,14 +41,14 @@
         <div class="list-block-content">
           {{- if $wordsPerMonth -}}
             <p>
-              {{- partial "utils/countwords.html" (dict "pages" .Pages "page" $page) -}}
+              {{- partial "./countwords.html" (dict "pages" .Pages "page" $page) -}}
             </p>
           {{- end -}}
-          {{- partial "utils/post-list.html" (dict "pages" .Pages "itemstyle" $itemstyle "dayAnchors" $.dayAnchors) -}}
+          {{- partial "./post-list.html" (dict "pages" .Pages "itemstyle" $itemstyle "dayAnchors" $.dayAnchors) -}}
         </div>
       </section>
     {{- end -}}
   {{- end -}}
 {{- else -}}
-  {{- partial "utils/post-list.html" (dict "pages" $pages "itemstyle" $itemstyle "dayAnchors" $.dayAnchors) -}}
+  {{- partial "./post-list.html" (dict "pages" $pages "itemstyle" $itemstyle "dayAnchors" $.dayAnchors) -}}
 {{- end -}}

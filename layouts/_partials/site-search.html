@@ -1,5 +1,5 @@
 {{- $show := default true (default .Site.Params.ShowSiteSearch .Params.ShowSiteSearch) -}}
-{{- if $show -}}
+{{- if and $show site.SearchClient -}}
   <div class="sideblock" id="searchbox">
     <input
       id="searchInput"
@@ -10,5 +10,5 @@
     />
     <ul id="searchResults" aria-label="search results"></ul>
   </div>
-  {{- partial "utils/search-assets.html" . -}}
+  {{- partialCached "utils/search-assets.html" . -}}
 {{- end -}}
