@@ -13,6 +13,20 @@ before HTML (weight 1). Its render hook collects one edge per source/target
 pair, including authored sections and terms. The HTML hook resolves page
 paths through Hugo and preserves query strings and fragments.
 
+## Try the example site
+
+From the root of the `lichtung` theme, run:
+
+```sh
+hugo server --source exampleSite
+```
+
+Follow a [MEMEX reading trail](exampleSite/content/posts/trail.md) through
+three field notes. The [writing guides](exampleSite/content/docs/) cover Markdown, LaTeX math,
+and Hugo. The [configuration guide](exampleSite/content/posts/configuration.md)
+explains the settings in the demo's `hugo.toml`. The demo uses `themesDir = '../..'` to load this checkout.
+For a separate site, use `hugo.example.toml` instead.
+
 ## Search
 
 Enable Hugo's native search with section-level results in your site config:

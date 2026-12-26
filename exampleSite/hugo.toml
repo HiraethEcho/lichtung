@@ -1,0 +1,93 @@
+baseURL = 'https://example.org/'
+title = 'Lichtung'
+theme = 'lichtung'
+# Demo only: look two levels up for the lichtung theme directory.
+themesDir = '../..'
+# Use posts for the home and archive lists, not standalone utility pages.
+mainSections = ['posts']
+hasCJKLanguage = true
+
+# Pass math through Markdown unchanged so Lichtung can render it with KaTeX.
+[markup.goldmark.extensions.passthrough]
+enable = true
+
+[markup.goldmark.extensions.passthrough.delimiters]
+inline = [['\(', '\)'], ['$', '$']]
+block = [['\[', '\]'], ['$$', '$$']]
+
+# Native Hugo search. Fragments give headings their own search results.
+[search]
+enable = true
+fragments = true
+
+# The link graph and taxonomy filter are separate from native search.
+[outputs]
+home = ['HTML', 'RSS', 'CROSSLINKS', 'FILTERINDEX']
+
+# Run before HTML so articles can display backlinks.
+[outputFormats.crosslinks]
+mediaType = 'application/json'
+baseName = 'crosslinks'
+isPlainText = true
+notAlternative = true
+weight = 1
+
+[outputFormats.filterindex]
+mediaType = 'application/json'
+baseName = 'filter-index'
+isPlainText = true
+notAlternative = true
+weight = 2
+
+# Theme settings. Individual pages can override display options in front matter.
+[params]
+subtitle = 'A notebook in the open'
+description = 'A small MEMEX of field notes, reading trails, and guides to Lichtung.'
+comment = false
+# Cards at home; the Notes section and the archive override these defaults.
+ListStyle = 'list'
+ItemStyle = 'card'
+ShowHeatMap = true
+ShowSubSection = false
+
+# Article navigation: headings, outgoing links, and incoming links.
+ShowToc = true
+ShowForwardLink = true
+ShowBackLink = true
+
+# Let readers browse by folder or taxonomy without a second navigation menu.
+ShowFileTree = true
+ShowTaxonomyTree = true
+ShowSiteNav = false
+ShowSiteLink = false
+
+# The search box is independent of index generation in [search].
+ShowSiteSearch = true
+SearchPlaceHolder = 'Try “desire paths”'
+SearchLimit = 5
+
+# Header links are sorted by weight, lowest first.
+[[menus.main]]
+name = 'Notes'
+pageRef = '/posts'
+weight = 10
+
+[[menus.main]]
+name = 'MEMEX'
+pageRef = '/posts/memex'
+weight = 15
+
+[[menus.main]]
+name = 'Docs'
+pageRef = '/docs'
+weight = 18
+
+[[menus.main]]
+name = 'Index'
+pageRef = '/indexes'
+weight = 20
+
+[[menus.main]]
+name = 'Archive'
+pageRef = '/archive'
+weight = 30
